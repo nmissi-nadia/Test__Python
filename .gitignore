@@ -31,3 +31,6 @@ Thumbs.db
 # Environment variables
 .env
 .env.local
+
+# pour le test 
+./data/
