@@ -10,3 +10,10 @@ NO_REP_MSG = (
     "Je ne dispose d'aucune information permettant de "
     "répondre à cette question dans vos documents."
 )
+def get_answer(question: str, tenant_id: str) -> dict:
+    """recherche dans les documents du client (tenant_id)
+    et retourne une réponse avec source.
+    """
+    embeddings = SentenceTransformerEmbeddings(
+        model_name=EMBEDDING_MODEL
+    )
