@@ -24,7 +24,7 @@ def load_documents(folder_path: str):
 
 def ingest_client(client_id: str, data_folder: str):
  
-    print(f"ndexation des documents pour : {client_id}")
+    print(f"Indexation des documents pour : {client_id}")
     
     docs = load_documents(data_folder)
     
@@ -50,3 +50,8 @@ def ingest_client(client_id: str, data_folder: str):
     )
     
     print(f"{len(chunks)} chunks indexés pour {client_id}")
+
+if __name__ == "__main__":
+    ingest_client("clientA", "./data/clientA")
+    ingest_client("clientB", "./data/clientB")
+    print("Indexation terminée !")
