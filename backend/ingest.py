@@ -22,6 +22,31 @@ def load_documents(folder_path: str):
         docs.extend(loader.load())
     return docs
 
-
+def ingest_client(client_id: str, data_folder: str):
+ 
+    print(f"Indexation des documents pour : {client_id}")
+    
+    docs = load_documents(data_folder)
+    
+    if not docs:
+        print(f"Aucun document trouvé dans {data_folder}")
+        return
+    
+    splitter = RecursiveCharacterTextSplitter(
+        chunk_size=500,
+        chunk_overlap=50
+    )
+    chunks = splitter.split_documents(docs)
+    
+    embeddings = SentenceTransformerEmbeddings(
+        model_name=EMBEDDING_MODEL
+    )
+    
+    Chroma.from_documents(
+        documents=chunks,
+        embedding=embeddings,
+        collection_name=client_id,      
+        persist_directory=CHROMA_PATH
+    )
     
 
