@@ -1,8 +1,10 @@
 # Dependency directories
 node_modules/
 jspm_packages/
-venv/
+venv311/
 .venv/
+.cache/
+.venv311/
 env/
 
 # Build outputs
