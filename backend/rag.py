@@ -17,3 +17,9 @@ def get_answer(question: str, tenant_id: str) -> dict:
     embeddings = SentenceTransformerEmbeddings(
         model_name=EMBEDDING_MODEL
     )
+    # la collection du bon client par client_id
+    vectorstore = Chroma(
+        collection_name=tenant_id,      
+        embedding_function=embeddings,
+        persist_directory=CHROMA_PATH
+    )
