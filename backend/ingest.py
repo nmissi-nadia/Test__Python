@@ -24,7 +24,7 @@ def load_documents(folder_path: str):
 
 def ingest_client(client_id: str, data_folder: str):
  
-    print(f"Indexation des documents pour : {client_id}")
+    print(f"ndexation des documents pour : {client_id}")
     
     docs = load_documents(data_folder)
     
@@ -49,4 +49,4 @@ def ingest_client(client_id: str, data_folder: str):
         persist_directory=CHROMA_PATH
     )
     
-
+    print(f"{len(chunks)} chunks indexés pour {client_id}")
