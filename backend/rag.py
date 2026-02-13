@@ -23,3 +23,8 @@ def get_answer(question: str, tenant_id: str) -> dict:
         embedding_function=embeddings,
         persist_directory=CHROMA_PATH
     )
+    # Recherche sémantique — top 3 passages les plus proches
+    results = vectorstore.similarity_search_with_score(
+        query=question,
+        k=3
+    )
