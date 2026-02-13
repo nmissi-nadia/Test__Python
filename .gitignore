@@ -33,4 +33,4 @@ Thumbs.db
 .env.local
 
 # pour le test 
-./data/
+./data/**
