@@ -28,3 +28,33 @@ def get_answer(question: str, tenant_id: str) -> dict:
         query=question,
         k=3
     )
+    # Si aucun résultat ou score trop faible → pas de réponse
+    if not results or results[0][1] > 1.5:
+        return {
+            "answer": NO_REP_MSG,
+            "sources": [],
+            "tenant": tenant_id
+        }
+    
+    # Construire le contexte depuis les passages trouvés
+    context_parts = []
+    sources = []
+    
+    for doc, score in results:
+        context_parts.append(doc.page_content)
+        source_name = doc.metadata.get("source", "Document inconnu")
+        if source_name not in sources:
+            sources.append(source_name)
+    
+    context = "\n\n".join(context_parts)
+    # Réponse simple basée sur le contexte
+    # (sans LLM externe — approche locale suffisante pour le test)
+    answer = (
+        f"D'après vos documents :\n\n{context}"
+    )
+    
+    return {
+        "answer": answer,
+        "sources": sources,
+        "tenant": tenant_id
+    }
