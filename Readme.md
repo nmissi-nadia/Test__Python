@@ -14,12 +14,9 @@
 ```
 ##  Lancement rapide
 
-### 1. Installer les dépendances
-```bash
-pip install -r requirements.txt
-```
 
-### 2. Placer les documents
+
+### 1. Placer les documents
 ```
 data/clientA/  → documents du Client A (PDF ou TXT)
 data/clientB/  → documents du Client B (PDF ou TXT)
